@@ -1,0 +1,16 @@
+[package]
+name = "midi2-inspector"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish.workspace = true
+description = "Pretty-print a .midi2 (SMF2CLIP) MIDI Clip File's UMP stream"
+
+[dependencies]
+midi2-core.workspace = true
+midi2.workspace = true
+clap.workspace = true
+anyhow.workspace = true

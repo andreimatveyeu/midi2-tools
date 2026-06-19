@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Andrei Matveyeu"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/andreimatveyeu/midi2-tools"
+homepage = "https://github.com/andreimatveyeu/midi2-tools"
+# Not yet released to crates.io; guard against accidental `cargo publish`.
+publish = false
+
+[workspace.dependencies]
+midi2-core = { path = "crates/midi2-core" }
+# Typed UMP message wrappers (decode/encode) from the midi2-dev project.
+midi2 = { version = "0.11.1", features = [
+    "channel-voice1",
+    "channel-voice2",
+    "flex-data",
+    "sysex7",
+    "sysex8",
+    "system-common",
+    "ump-stream",
+    "utility",
+] }
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+thiserror = "1"
+midly = "0.5"

@@ -1,0 +1,17 @@
+[package]
+name = "midi2-convert"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish.workspace = true
+description = "Convert between Standard MIDI File (.mid) and MIDI 2.0 Clip File (.midi2)"
+
+[dependencies]
+midi2-core.workspace = true
+midi2.workspace = true
+midly.workspace = true
+clap.workspace = true
+anyhow.workspace = true

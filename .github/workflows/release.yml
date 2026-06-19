@@ -1,0 +1,47 @@
+name: Release
+
+# Triggered by pushing a semver tag, e.g. `git tag 1.2.0 && git push origin 1.2.0`.
+# The tag name (no `v` prefix) becomes the package version.
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Stamp version from tag
+        run: |
+          version="${GITHUB_REF_NAME}"
+          # Replace the workspace package version (the first `version = "..."`),
+          # which every crate inherits via `version.workspace = true`.
+          sed -i -E "0,/^version *= *\".*\"/ s//version = \"${version}\"/" Cargo.toml
+          echo "Building midi2-tools ${version}"
+
+      - name: Build release
+        run: cargo build --release --workspace
+
+      - name: Stage artifacts
+        run: |
+          for bin in midi2-inspector midi2-convert; do
+            install -Dm755 "target/release/${bin}" \
+              "${bin}-${GITHUB_REF_NAME}-x86_64-unknown-linux-gnu"
+          done
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            midi2-inspector-${{ github.ref_name }}-x86_64-unknown-linux-gnu
+            midi2-convert-${{ github.ref_name }}-x86_64-unknown-linux-gnu
+          generate_release_notes: true
